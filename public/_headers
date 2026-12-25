@@ -13,3 +13,12 @@ https://ganeungilnote.pages.dev/*
 
 https://:preview.ganeungilnote.pages.dev/*
   X-Robots-Tag: noindex
+
+/images/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
