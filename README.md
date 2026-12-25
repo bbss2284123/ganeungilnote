@@ -45,7 +45,7 @@ GitHub Actions `Scheduled publish` 가 약 30분마다, 한국 시간 07:00–22
 
 | 칸 | 넣는 값 |
 | --- | --- |
-| `author.name` | 필명. 비어 있는 동안은 사이트 이름을 발행자로 둡니다. |
+| `author.name` | 바이라인·구조화 데이터 author. 지금은 `가는길노트 편집팀` 입니다. |
 | `contactEmail` | 문의 메일. 지금은 `baekhyun071500@gmail.com` |
 | `adsense.publisherId` | AdSense 게시자 ID (`pub-` 로 시작) |
 | `adsense.slots.*` | 본문 슬롯 ID |
@@ -72,6 +72,7 @@ GitHub Actions `Scheduled publish` 가 약 30분마다, 한국 시간 07:00–22
 8. 공개 시각은 `publishAt` 입니다. 미래로 두면 그 시각의 예약 배포 때 올라갑니다. 같은 한국 날짜에는 1편까지입니다.
 9. 발행 글에는 `public/images/posts/` 아래 1200×675 WebP 썸네일이 필요합니다. `hero_image` 와 `hero_alt` 를 같이 적습니다. 없거나 파일이 없거나 크기가 다르면 `npm run check` 와 빌드가 실패합니다. 이미지는 사전 제작 파일이라 빌드 때 글자를 다시 그리지 않으므로, 제작할 때 글자·숫자를 안전 여백 안에 둡니다: 1200×675 기준 좌우 72px, 상하 48px 안쪽에만 글자를 놓고, 제목은 최대 2줄에 줄 높이 1.25 이상으로 하며, 긴 문구는 글자를 줄이거나 줄을 나눠 여백을 침범하지 않게 합니다.
 10. `npm run check` 로 스키마, 썸네일, 금지 표현을 확인한 뒤 커밋합니다.
+11. 축제·행사 글은 frontmatter에 `departure`(출발 전 확인 박스)를 채웁니다. 기간·장소·요금·주차·셔틀·내비 주소·예약 방식 중 공식 출처로 확인한 항목만 적으면, 값이 있는 항목만 글 맨 위에 큰 글자로 나옵니다. 필드가 없거나 전부 비어 있으면 박스는 나오지 않으므로 기존 글은 그대로입니다. 예시는 `docs/templates/article.mdx` 주석을 참고하세요. 썸네일에 적은 요금·시간 숫자와 박스 숫자가 어긋나지 않게 맞춥니다.
 
 `docs/design-samples/` 의 썸네일과 주차 그림은 디자인 참고이며 글에 넣지 않습니다.
 
@@ -95,3 +96,4 @@ GitHub Actions `Scheduled publish` 가 약 30분마다, 한국 시간 07:00–22
 | 캔버스 | `#F5F7FA` | 검색창, 빈 상태 |
 
 본문은 Pretendard Variable 이고, 없으면 Noto Sans KR, Apple SD Gothic Neo 순입니다. 본문 17px, 글 안은 18px입니다. 폭은 1240px이고, 글 목록과 사이드바는 약 3:1입니다. 좁은 화면은 한 열입니다.
+

@@ -43,8 +43,8 @@ export const siteConfig = {
   /** TODO: IndexNow 키. 비우면 키 파일을 만들지 않고 핑도 보내지 않습니다. */
   indexNowKey: "",
   author: {
-    /** TODO: 필명. 비어 있는 동안은 사이트 이름을 발행자로 둡니다. */
-    name: "가는길노트",
+    /** 바이라인·구조화 데이터 author. 실존하지 않는 개인 필명을 만들지 않고 편집팀으로 표기합니다. */
+    name: "가는길노트 편집팀",
     slug: "editor",
     role: "편집",
     bio: "운영자 필명은 아직 정해지지 않았습니다. 글은 출처와 확인일을 남긴 뒤에만 발행합니다.",
@@ -168,3 +168,4 @@ export function absoluteUrl(path: string): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;
 }
+

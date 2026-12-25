@@ -110,6 +110,32 @@ export const figureSchema = z
   })
   .strict();
 
+/** 출발 전 확인 박스. 신규 글에서만 채우며, 값이 있는 항목만 글 맨 위에 큰 글자로 나옵니다. */
+export const departureSchema = z
+  .object({
+    /** 기간. 예: "2027년 1월 9일(토)~1월 31일(일)" */
+    period: nullableText.optional(),
+    /** 장소 */
+    place: nullableText.optional(),
+    /** 요금. 무료/유료를 기준과 함께. 예: "입장 무료, 체험 일반 25,000원" */
+    fee: nullableText.optional(),
+    /** 주차. 면수·요금·무료/유료를 확인한 범위에서 */
+    parking: nullableText.optional(),
+    /** 셔틀 간격·막차. 없으면 null */
+    shuttle: nullableText.optional(),
+    /** 내비게이션에 그대로 넣는 주소 한 줄 */
+    navi_address: nullableText.optional(),
+    /** 예약 필요/현장 접수 등 입장 방식 */
+    booking: nullableText.optional(),
+    /** 출발 전 꼭 볼 한 줄 주의 */
+    note: nullableText.optional(),
+  })
+  .strict()
+  .refine(
+    (value) => Object.values(value).some((item) => typeof item === "string" && item.trim()),
+    "departure를 적으면 한 항목 이상 채우거나 필드 자체를 빼세요.",
+  );
+
 export const routeMapSchema = z
   .object({
     src: z.string().regex(/^\//, "이미지 경로는 /로 시작").nullable(),
@@ -180,6 +206,8 @@ export const postSchema = z
       .optional(),
     /** 자주 묻는 질문. 본문 아래에 보이고 FAQPage 구조화 데이터로도 나갑니다. */
     faq: z.array(z.object({ q: z.string().min(4), a: z.string().min(4) }).strict()).optional(),
+    /** 출발 전 확인 박스(기간·장소·요금·주차·셔틀·내비 주소). 없으면 렌더링하지 않습니다. */
+    departure: departureSchema.optional(),
   })
   .strict()
   .superRefine((post, ctx) => {
@@ -264,3 +292,5 @@ export type ParkingLot = z.infer<typeof parkingLotSchema>;
 export type Restaurant = z.infer<typeof restaurantSchema>;
 export type TransportLeg = z.infer<typeof transportLegSchema>;
 export type PostFigure = z.infer<typeof figureSchema>;
+export type DepartureInfo = z.infer<typeof departureSchema>;
+

@@ -309,8 +309,8 @@ button, input { font: inherit; color: inherit; }
   font-weight: 700;
 }
 .article { font-size: 18px; }
-.article h2 { font-size: 22px; letter-spacing: -0.03em; margin: 28px 0 10px; scroll-margin-top: 110px; }
-.article h3 { font-size: 18px; margin: 22px 0 8px; }
+.article h2 { font-size: 26px; line-height: 1.35; letter-spacing: -0.03em; margin: 32px 0 12px; scroll-margin-top: 110px; }
+.article h3 { font-size: 21px; line-height: 1.4; margin: 24px 0 8px; }
 .lede { background: var(--canvas); border-radius: 16px; padding: 4px 16px; margin: 14px 0; }
 .lede p { margin: 10px 0; }
 .anchors { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
@@ -386,9 +386,9 @@ a.jump { font-weight: 750; min-height: 44px; display: inline-flex; align-items: 
 }
 
 .table-scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.6; }
 th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; vertical-align: top; }
-th { font-size: 13px; color: var(--muted); }
+th { font-size: 15px; color: var(--muted); }
 .lot {
   display: inline-flex;
   min-width: 36px;
@@ -528,6 +528,8 @@ th { font-size: 13px; color: var(--muted); }
   .card-body { padding: 10px 12px; }
   .section-head h1, .page-head h1, .article-head h1 { font-size: 24px; }
   .article { font-size: 17px; }
+  .article h2 { font-size: 24px; }
+  .article h3 { font-size: 20px; }
 }
 @media (max-width: 720px) {
   .parking-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -599,7 +601,7 @@ ul.sources li { margin: 6px 0; }
 .prose .post-figure img { border: 1px solid #E3E8EF; }
 .prose.story > h2 { margin-top: 52px; padding-top: 4px; }
 .prose.story > h2:first-child { margin-top: 8px; }
-.prose.story > h3 { margin: 30px 0 6px; font-size: 18px; color: #2768B5; }
+.prose.story > h3 { margin: 30px 0 6px; font-size: 21px; color: #2768B5; }
 .prose.story > p { margin: 0 0 12px; line-height: 1.75; }
 .prose.story > ul { margin: 8px 0 18px; line-height: 1.75; }
 .prose.story > ul li { margin: 4px 0; }
@@ -619,3 +621,4 @@ ul.sources li { margin: 6px 0; }
 .faq summary::after { content: "+"; position: absolute; right: 18px; top: 12px; font-size: 20px; color: #2768B5; }
 .faq details[open] summary::after { content: "−"; }
 .faq details p { margin: 0; padding: 0 18px 16px; line-height: 1.75; color: #3A4658; }
+

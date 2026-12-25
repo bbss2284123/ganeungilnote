@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import Sidebar from "./Sidebar.astro";
 import AdSlot from "./mdx/AdSlot.astro";
 import SummaryTable from "./post/SummaryTable.astro";
+import DepartureBox from "./post/DepartureBox.astro";
 import ParkingTable from "./post/ParkingTable.astro";
 import TransportGuide from "./post/TransportGuide.astro";
 import RouteMap from "./post/RouteMap.astro";
@@ -31,7 +32,9 @@ const noindex = data.draft || data.sample;
 const figures = data.figures ?? [];
 const story = data.body_layout === "story";
 const faq = data.faq ?? [];
+const hasDeparture = Boolean(data.departure && Object.values(data.departure).some((value) => typeof value === "string" && value.trim()));
 const anchors = story && data.story_anchors ? data.story_anchors.map((item) => [item.href, item.label]) : story ? [
+  ...(hasDeparture ? [["#departure", "출발 전 확인"]] : []),
   ["#summary", "한눈에"],
   ["#hours", "점등 시간"],
   ["#transport", "가는 법"],
@@ -41,6 +44,7 @@ const anchors = story && data.story_anchors ? data.story_anchors.map((item) => [
   ["#caution", "방문 전"],
   ["#sources", "출처"],
 ] : [
+  ...(hasDeparture ? [["#departure", "출발 전 확인"]] : []),
   ["#summary", "한눈에"],
   ["#transport", "찾아가는 법"],
   ["#parking", "주차장"],
@@ -65,7 +69,7 @@ const jsonLd = noindex ? [] : [{
   datePublished: publishedIso,
   dateModified: modifiedIso,
   inLanguage: "ko",
-  author: { "@type": "Organization", name: authorName(post), url: siteConfig.url },
+  author: { "@type": "Organization", name: authorName(post), url: absoluteUrl("/about/") },
   publisher: {
     "@type": "Organization",
     name: siteConfig.name,
@@ -122,6 +126,7 @@ const jsonLd = noindex ? [] : [{
             {data.tags.map((tag) => <a class="chip" href={tagPath(tag)}>{tagLabel(tag)}</a>)}
           </div>
         </header>
+        {hasDeparture && data.departure && <DepartureBox departure={data.departure} />}
         {data.hero_image && (
           <figure class="post-hero">
             <a class="zoomable" href={data.hero_image} data-zoom aria-label={`${data.hero_alt ?? data.title} 크게 보기`}>
@@ -207,3 +212,4 @@ const jsonLd = noindex ? [] : [{
     })();
   </script>
 </Base>
+

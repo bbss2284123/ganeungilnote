@@ -1,0 +1,78 @@
+---
+import type { DepartureInfo } from "../../lib/post-schema";
+
+interface Props { departure: DepartureInfo; }
+const { departure } = Astro.props;
+
+const rows: { label: string; text: string; strong?: boolean; copy?: boolean }[] = [
+  { label: "기간", text: departure.period ?? "" },
+  { label: "장소", text: departure.place ?? "" },
+  { label: "요금", text: departure.fee ?? "", strong: true },
+  { label: "주차", text: departure.parking ?? "" },
+  { label: "셔틀", text: departure.shuttle ?? "" },
+  { label: "예약·입장", text: departure.booking ?? "", strong: true },
+  { label: "내비 주소", text: departure.navi_address ?? "", copy: true },
+  { label: "주의", text: departure.note ?? "" },
+].filter((row) => row.text.trim());
+---
+{rows.length > 0 && (
+  <section id="departure" class="departure-box" aria-labelledby="departure-title">
+    <h2 id="departure-title">출발 전 확인</h2>
+    <dl>
+      {rows.map((row) => (
+        <div class:list={[{ wide: row.copy }]}>
+          <dt>{row.label}</dt>
+          <dd class:list={[{ strong: row.strong, copy: row.copy }]}>{row.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
+<style>
+  .departure-box {
+    background: #eef6f1;
+    border: 2px solid var(--brand);
+    border-left: 8px solid var(--orange);
+    border-radius: 16px;
+    padding: 16px 18px 8px;
+    margin: 14px 0 18px;
+  }
+  .departure-box h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    letter-spacing: -0.03em;
+  }
+  .departure-box dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 18px;
+    margin: 0;
+  }
+  .departure-box dl > div {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .departure-box dl > div.wide { grid-column: 1 / -1; }
+  .departure-box dt {
+    font-size: 15px;
+    color: var(--brand-dark);
+    font-weight: 800;
+  }
+  .departure-box dd {
+    margin: 2px 0 0;
+    font-size: 19px;
+    line-height: 1.55;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .departure-box dd.strong { font-size: 21px; font-weight: 800; }
+  .departure-box dd.copy { user-select: all; }
+  @media (max-width: 720px) {
+    .departure-box { padding: 14px 12px 6px; }
+    .departure-box dl { grid-template-columns: 1fr; }
+    .departure-box dd { font-size: 18px; }
+    .departure-box dd.strong { font-size: 20px; }
+  }
+</style>

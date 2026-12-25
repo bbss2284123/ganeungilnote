@@ -60,6 +60,17 @@ sources: []
 related_slugs: []
 hero_image: null
 hero_alt: null
+# 출발 전 확인 박스(선택): 채운 항목만 글 맨 위에 큰 글자로 나옵니다.
+# 쓸 때만 아래 주석을 풀고 확인한 값만 적으세요. 모르는 항목은 null로 두거나 줄을 지웁니다.
+# departure:
+#   period: null        # 기간. 예: "2027년 1월 9일(토)~1월 31일(일)"
+#   place: null         # 장소
+#   fee: null           # 요금. 무료/유료를 기준과 함께
+#   parking: null       # 주차 면수·요금·무료/유료
+#   shuttle: null       # 셔틀 간격·막차
+#   navi_address: null  # 내비게이션에 그대로 넣는 주소 한 줄
+#   booking: null       # 예약 필요/현장 접수
+#   note: null          # 출발 전 꼭 볼 한 줄 주의
 ---
 
 `src/content/posts/<slug>.mdx` 로 복사한 뒤 `[작성]` 을 바꿉니다.
@@ -67,3 +78,4 @@ hero_alt: null
 모르는 값은 `null` 로 둡니다. 화면에는 확인되지 않음으로 나옵니다. `무료`, `연중무휴`, `도보 5분`으로 채우지 않습니다.
 
 발행하려면 `draft: false`, `sample: false`, `status: approved`, `verified_at`, 출처 1개 이상, 1200×675 WebP 썸네일(`hero_image`·`hero_alt`), 그리고 아직 오지 않은 `publishAt` 이 필요합니다. 같은 한국 날짜에는 1편까지입니다. 썸네일 파일이 없거나 크기가 다르면 `npm run check` 와 빌드가 실패합니다.
+
