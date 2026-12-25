@@ -13,6 +13,7 @@ import Figures from "./post/Figures.astro";
 import { categoryById, siteConfig, absoluteUrl } from "../../site.config";
 import { authorName, categoryName, categoryPath, postPath, publishDate, tagLabel, tagPath, type PostEntry } from "../lib/posts";
 import { postOgImage, seoulIso } from "../lib/seo";
+import { formatKo } from "../lib/dates";
 
 interface Props {
   post: PostEntry;
@@ -51,6 +52,7 @@ const anchors = story && data.story_anchors ? data.story_anchors.map((item) => [
 ];
 const ogImage = noindex ? (data.hero_image ?? undefined) : postOgImage(post.id);
 const publishedIso = seoulIso(data.published_at ?? publishDate(post));
+const publishedLabel = formatKo(data.published_at ?? publishDate(post));
 const modifiedIso = seoulIso(data.updated > publishDate(post).slice(0, 10) ? data.updated : publishDate(post));
 const pageUrl = absoluteUrl(postPath(post.id));
 const images = [ogImage, data.hero_image].filter((src): src is string => Boolean(src)).map((src) => absoluteUrl(src));
@@ -115,7 +117,7 @@ const jsonLd = noindex ? [] : [{
             {data.region ? ` · ${data.region}` : ""}
           </p>
           <h1>{data.title}</h1>
-          <p class="caption">{authorName(post)}</p>
+          <p class="caption">{authorName(post)} · <time datetime={publishedIso}>발행 {publishedLabel}</time></p>
           <div class="chip-row">
             {data.tags.map((tag) => <a class="chip" href={tagPath(tag)}>{tagLabel(tag)}</a>)}
           </div>
