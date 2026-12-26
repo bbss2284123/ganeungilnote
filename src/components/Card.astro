@@ -37,9 +37,10 @@ const meta = categoryById(category);
       <p class="card-excerpt">{excerpt}</p>
       {topics.length > 0 && (
         <div class="chip-row">
-          {topics.map((topic) => <span class="topic-chip">{topic}</span>)}
+          {topics.slice(0, 2).map((topic) => <span class="topic-chip">{topic}</span>)}
         </div>
       )}
+      {verifiedAt && <p class="verified">{verifiedAt.replaceAll("-", ".")} 확인</p>}
     </div>
   </a>
 </article>

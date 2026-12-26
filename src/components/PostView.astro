@@ -177,10 +177,10 @@ const jsonLd = noindex ? [] : [{
             </div>
           )}
           {(prev || next) && (
-            <p>
-              {prev && <a href={postPath(prev.id)}>이전 {prev.data.title}</a>}
-              {next && <a href={postPath(next.id)}>다음 {next.data.title}</a>}
-            </p>
+            <div class="prev-next">
+              {prev && <a href={postPath(prev.id)}><span>이전 글</span>{prev.data.title}</a>}
+              {next && <a href={postPath(next.id)}><span>다음 글</span>{next.data.title}</a>}
+            </div>
           )}
         </section>
         {category && <p class="caption">{category.description}</p>}
